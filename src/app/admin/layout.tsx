@@ -18,7 +18,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <div className="flex min-h-screen">
         <Sidebar />
         <main className="min-w-0 flex-1">
-          <CopilotLauncher fullPageHref="/admin/copilot">{children}</CopilotLauncher>
+          <CopilotLauncher fullPageHref="/admin/copilot/{chatId}">{children}</CopilotLauncher>
         </main>
       </div>
     </PortalProvider>

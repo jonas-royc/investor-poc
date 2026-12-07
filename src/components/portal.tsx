@@ -167,6 +167,8 @@ const newChatId = () => `chat_${Date.now().toString(36)}${Math.random().toString
 /**
  * The floating Copilot button (bottom right) and its slide-over chat. Persona follows the role:
  * investors get "Ask Nordhavn AI" (Investor Copilot), admins get Advisor Copilot. Wrap the shell's content in it.
+ * `fullPageHref` is the full-page chat for the open conversation, with `{chatId}` where its id goes
+ * ("/admin/copilot/{chatId}", "/assistant?c={chatId}"), so "Open full page" continues the same chat.
  */
 export function CopilotLauncher({ children, fullPageHref }: { children: ReactNode; fullPageHref: string }) {
   const { me, investorId } = usePortalContext();
@@ -212,7 +214,7 @@ export function CopilotLauncher({ children, fullPageHref }: { children: ReactNod
             <button onClick={() => { setAskCtx(null); setAskPrompt(undefined); setChatId(newChatId()); }} className="rounded px-2 py-1 text-xs text-muted hover:bg-subtle hover:text-ink">
               New chat
             </button>
-            <Link href={persona === "advisor" ? `${fullPageHref}/${chatId}` : fullPageHref} onClick={() => setOpen(false)} className="rounded p-1.5 text-muted hover:bg-subtle hover:text-ink" title="Open full page">
+            <Link href={fullPageHref.replace("{chatId}", chatId)} onClick={() => setOpen(false)} className="rounded p-1.5 text-muted hover:bg-subtle hover:text-ink" title="Open full page">
               <Maximize2 size={14} />
             </Link>
             <button onClick={() => { setOpen(false); setAskPrompt(undefined); }} className="rounded p-1.5 text-muted hover:bg-subtle hover:text-ink" aria-label="Close">

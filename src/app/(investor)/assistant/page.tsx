@@ -57,7 +57,7 @@ function AssistantInner() {
   };
 
   return (
-    <div className="flex h-[calc(100vh-3.5rem)]">
+    <div className="flex h-[calc(100dvh-var(--shell-top,0px))]">
       <aside className="hidden w-64 shrink-0 flex-col border-r border-line bg-white lg:flex">
         <div className="border-b border-line p-4">
           <p className="flex items-center gap-2 text-sm font-semibold text-ink">

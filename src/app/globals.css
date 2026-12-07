@@ -1,0 +1,149 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  /* Typography and colours follow the ROYC CDS (vault-repo packages/ui/src/styles.css). */
+  --font-sans: var(--font-dm-sans), "DM Sans", sans-serif;
+  --font-heading: var(--font-dm-sans), "DM Sans", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* CDS radii: 4px controls (buttons, inputs, tags), 6px menu rows, 8px cards and tables. */
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-6: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+
+  --shadow-1: 0px 1px 4px 0px #c4c9d480, 0px 2px 16px 4px #e3e7ee4d;
+  --shadow-menu: 0 12px 16px 0 rgb(31 36 46 / 0.16);
+  --shadow-panel: 0 12px 32px 0 rgb(31 36 46 / 0.16);
+
+  /* CDS greys */
+  --color-gray-100: #f5f8f9;
+  --color-gray-200: #f0f3f6;
+  --color-gray-300: #e3e7ee;
+  --color-gray-400: #c4c9d4;
+  --color-gray-500: #7a8294;
+  --color-gray-600: #525a6b;
+  --color-gray-700: #343a46;
+  --color-gray-800: #1f232d;
+  --color-gray-900: #141720;
+
+  /* CDS primary (ROYC green) */
+  --color-primary-100: #edf9f4;
+  --color-primary-200: #def5eb;
+  --color-primary-300: #c0e7d7;
+  --color-primary-400: #9ed6bf;
+  --color-primary-500: #5ba58a;
+  --color-primary-600: #2a7b61;
+  --color-primary-700: #1c604a;
+  --color-primary-800: #134333;
+
+  /* CDS functional colours */
+  --color-red-100: #fdf2f3;
+  --color-red-200: #fbe9ea;
+  --color-red-300: #f8d8db;
+  --color-red-600: #c94553;
+  --color-red-700: #aa232f;
+  --color-orange-100: #fef4f1;
+  --color-orange-300: #fadbd1;
+  --color-orange-600: #d46a4a;
+  --color-orange-700: #b85b3d;
+  --color-yellow-50: #fefcf6;
+  --color-yellow-100: #fdf8ed;
+  --color-yellow-300: #f8e5b9;
+  --color-yellow-500: #f4c848;
+  --color-yellow-600: #eab310;
+  --color-yellow-700: #af8900;
+  --color-blue-100: #f5fbff;
+  --color-blue-200: #e5f4ff;
+  --color-blue-300: #d1ecff;
+  --color-blue-600: #1f62c0;
+  --color-blue-700: #164691;
+  --color-green-100: #f4fcf3;
+  --color-green-300: #c9efc8;
+  --color-green-600: #2b8844;
+
+  /* App roles, mapped onto the CDS palette. */
+  --color-canvas: #ffffff;
+  --color-sidebar: #ffffff;
+  --color-subtle: #f5f8f9;
+  --color-hover: #f0f3f6;
+  --color-active: #e3e7ee;
+  --color-line: #e3e7ee;
+  --color-line-strong: #c4c9d4;
+  --color-ink: #1f232d;
+  --color-ink-soft: #343a46;
+  --color-muted: #525a6b;
+  --color-faint: #7a8294;
+
+  --color-accent: #2a7b61;
+  --color-accent-hover: #1c604a;
+  --color-accent-soft: #edf9f4;
+  --color-accent-line: #c0e7d7;
+
+  --color-danger: #c94553;
+  --color-danger-soft: #fdf2f3;
+  --color-warn: #b85b3d;
+  --color-warn-soft: #fef4f1;
+  --color-info: #1f62c0;
+  --color-info-soft: #f5fbff;
+}
+
+html, body { background: var(--color-canvas); color: var(--color-ink); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+/* DM Sans files from next/font carry only the wght axis (optical size is fixed at the default 9pt instance),
+   so rendering matches the static @fontsource files; no font-optical-sizing override is needed. */
+
+/* CDS heading scale, DM Sans 700: H3 (page titles), H5, H6, Subtitle 1. Compact UI labels override size/weight with utilities. */
+@layer base {
+  h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 700; color: var(--color-gray-800); }
+  h1 { font-size: 1.625rem; line-height: 2.25rem; letter-spacing: -0.75px; }
+  h2 { font-size: 1.25rem; line-height: 1.75rem; letter-spacing: -0.28px; }
+  h3 { font-size: 1.125rem; line-height: 1.5rem; letter-spacing: -0.35px; }
+  h4 { font-size: 1rem; line-height: 1.5rem; }
+  input[type="checkbox"], input[type="radio"] { accent-color: var(--color-accent); }
+}
+
+/* Darker than accent-soft so selections stay visible on light-green surfaces (alerts, pills). */
+::selection { background: #c0e7d7; color: var(--color-ink); }
+
+/* Thin, quiet scrollbars */
+* { scrollbar-width: thin; scrollbar-color: #c4c9d4 transparent; }
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(42, 123, 97, 0.45); }
+  70% { box-shadow: 0 0 0 6px rgba(42, 123, 97, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(42, 123, 97, 0); }
+}
+.live-dot { animation: pulse-ring 1.6s ease-out infinite; }
+
+@keyframes blink { 50% { opacity: 0; } }
+.caret::after { content: "▍"; margin-left: 1px; color: var(--color-accent); animation: blink 1s steps(1) infinite; }
+
+.prose :where(pre) { background: #f5f8f9; color: var(--color-ink); border: 1px solid var(--color-line); border-radius: 8px; }
+.prose :where(code):not(:where(pre *)) { background: #f0f3f6; padding: 0.1em 0.35em; border-radius: 4px; font-weight: 500; }
+.prose :where(code):not(:where(pre *))::before, .prose :where(code):not(:where(pre *))::after { content: none; }
+.prose :where(a) { color: var(--color-accent); }
+.prose :where(table) { font-size: 0.9em; }
+/* Report and agent-result headings follow the same scale. */
+.prose :where(h1, h2, h3, h4):not(:where([class~="not-prose"] *)) { font-family: var(--font-heading); font-weight: 700; }
+.prose :where(h1):not(:where([class~="not-prose"] *)) { font-size: 1.625rem; letter-spacing: -0.75px; }
+.prose :where(h2):not(:where([class~="not-prose"] *)) { font-size: 1.25rem; letter-spacing: -0.28px; }
+.prose :where(h3):not(:where([class~="not-prose"] *)) { font-size: 1.125rem; letter-spacing: -0.35px; }
+.prose :where(h4):not(:where([class~="not-prose"] *)) { font-size: 1rem; }
+.prose :where(th) { background: #f5f8f9; }
+.prose :where(th, td) { padding: 0.45em 0.7em; border: 1px solid var(--color-line); }
+
+/* Dropdowns: custom chevron with breathing room instead of the native arrow flush against the edge. */
+select.fl-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23525a6b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 14px 14px;
+  padding-right: 2.25rem;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}

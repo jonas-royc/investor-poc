@@ -1,0 +1,10 @@
+import { listAgents } from "@/lib/agents";
+import { adminGuard } from "@/lib/session";
+
+export const dynamic = "force-dynamic";
+
+export async function GET() {
+  const g = await adminGuard();
+  if (g instanceof Response) return g;
+  return Response.json(await listAgents());
+}

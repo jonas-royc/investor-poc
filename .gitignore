@@ -1,0 +1,18 @@
+node_modules
+.next
+.next-*
+next-env.d.ts
+*.tsbuildinfo
+
+# Secrets
+claude.key
+.env
+.env*.local
+!.env.example
+
+# Local app data: users, collections, runs, session secret (demo data is re-seeded from src/lib/portal/seed.ts)
+data/
+data-*/
+
+# Local downloads of server data (scripts/aws.sh backup)
+backups/

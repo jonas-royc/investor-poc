@@ -1,0 +1,40 @@
+{
+  "name": "investor-portal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 3300",
+    "build": "next build",
+    "start": "next start --port 3300",
+    "typecheck": "tsc --noEmit",
+    "user": "node scripts/users.mjs",
+    "sandbox:build": "docker build -t fund-accounting-sandbox:1 sandbox",
+    "reset": "rm -rf ${INVESTOR_PORTAL_DATA_DIR:-data}/db ${INVESTOR_PORTAL_DATA_DIR:-data}/runs ${INVESTOR_PORTAL_DATA_DIR:-data}/sandbox ${INVESTOR_PORTAL_DATA_DIR:-data}/files ${INVESTOR_PORTAL_DATA_DIR:-data}/ai-log/run ${INVESTOR_PORTAL_DATA_DIR:-data}/ai-log/document && echo \"demo data removed (accounts and settings kept); it is re-seeded on next start\""
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.110",
+    "@ai-sdk/mcp": "^2.0.106",
+    "@ai-sdk/react": "^4.0.188",
+    "ai": "^7.0.183",
+    "lucide-react": "^1.82.0",
+    "next": "^16.4.6",
+    "pdf-lib": "^1.17.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "server-only": "^0.0.1",
+    "unpdf": "^2.2.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/typography": "^0.5.20",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
+  }
+}

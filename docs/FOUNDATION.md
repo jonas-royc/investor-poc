@@ -168,12 +168,13 @@ started for them: `GET /api/runs/<id>` and `/stream` check `run.investorId`.
 
 ## 6. UI kit cheat-sheet
 
-- Shells: `src/app/(investor)/layout.tsx` → `InvestorShell` (header, nav, bell, account switcher, user menu,
-  impersonation banner, floating Copilot); `src/app/admin/layout.tsx` → `Sidebar` (SPEC §9 items, badges from
-  `/api/overview`) + floating Copilot. Both wrap `PortalProvider`.
+- Shells: `src/app/(investor)/layout.tsx` → `InvestorShell` (side menu like vault-repo's investor side navigation:
+  Confirmations/Notifications actions, search, pages, Ask AI, user menu with the account switcher; a rail below 1280px,
+  a top bar + drawer below 768px; impersonation banner, floating Copilot); `src/app/admin/layout.tsx` → `Sidebar`
+  (SPEC §9 items, badges from `/api/overview`) + floating Copilot. Both menus share `src/components/nav.tsx`. Both wrap `PortalProvider`.
 - `usePortalContext()` (`@/components/portal`): `{ me, isAdmin, isImpersonating, investorId, investorName, accountId,
   setAccountId, viewAs(id), stopViewAs() }`. **In investor pages always pass `investorId` from it to tools** (needed when
-  an admin views as an investor; investors are pinned server-side anyway). `accountId` is the header account switcher
+  an admin views as an investor; investors are pinned server-side anyway). `accountId` is the user menu's account switcher
   (undefined = all accounts).
 - `useCopilotContext({ holdingId, label: "Holding: Aurora …" })` — tell the Copilot what's on screen ("explain this").
 - Data: `useTool<T>(name, input, {interval})` (GET, polling), `callTool<T>(name, input)` → `{ok, data} | {ok:false, error}`

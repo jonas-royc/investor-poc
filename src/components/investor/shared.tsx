@@ -199,7 +199,7 @@ export type { Approval, BankAccount };
 
 // ---------- helpers ----------
 
-/** Tool input carrying the investor the portal shows (+ the header account switcher when set). */
+/** Tool input carrying the investor the portal shows (+ the account switcher in the user menu when set). */
 export function useScope(opts: { withAccount?: boolean } = {}) {
   const { investorId, accountId } = usePortalContext();
   return { investorId, ...(opts.withAccount && accountId ? { accountId } : {}) } as { investorId?: string; accountId?: string };

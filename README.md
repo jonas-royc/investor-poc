@@ -41,7 +41,7 @@ Advisors land on `/admin`, investors on `/`. Investors are redirected away from 
 
 ## What's in it
 
-**Investor portal** (top header: nav, notifications bell, account switcher, user menu)
+**Investor portal** (side menu: pages, confirmations and notifications, search, user menu with the account switcher)
 
 | Area | What it does |
 | --- | --- |

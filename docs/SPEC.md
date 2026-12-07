@@ -13,7 +13,7 @@ Two personas sign in to the same app:
 | Persona | Who | Sees | Portal |
 | --- | --- | --- | --- |
 | **Admin** | An *advisor* (relationship manager) at Nordhavn | ALL investors of this installation (no advisor groups — every admin administers every investor) | Admin portal (`/admin/...`), sidebar layout |
-| **Investor** | A client of Nordhavn | ONLY their own investment accounts, holdings, documents, onboarding | Investor portal (`/` and `/portfolio`, `/opportunities` …), top-header layout |
+| **Investor** | A client of Nordhavn | ONLY their own investment accounts, holdings, documents, onboarding | Investor portal (`/` and `/portfolio`, `/opportunities` …), side-menu layout |
 
 Core concepts:
 - **Investor** (a client profile / person or family) owns one or more **investment accounts**.
@@ -247,7 +247,8 @@ MCP — like vault-repo `royc-mcp`: search_investment_accounts, list_investments
 
 ## 9. Navigation / pages
 
-**Investor portal** (top header with logo, nav, notifications bell, account switcher, user menu; ROYC CDS look from
+**Investor portal** (side menu like vault-repo's investor side navigation: logo, confirmations and notifications, search,
+pages, user menu with the account switcher; ROYC CDS look from
 fund-operations-poc `globals.css`): Home (greeting, portfolio value, next actions like "Complete onboarding",
 "Capital call due", proposals, AI insight card) · Portfolio (overview with allocation charts, investment cards per
 holding like portfolio-investment-cards, holding detail, cash flows, transactions) · Opportunities (list, detail with
